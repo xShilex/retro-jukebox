@@ -34,7 +34,7 @@ function trackOf(t){return t?.type==='track'&&t?.id&&!t.is_local&&t.is_playable!
 const artist=t=>(t?.artists||[]).map(x=>x.name).join(', ');
 const urlOf=t=>t?.external_urls?.spotify||('https://open.spotify.com/track/'+encodeURIComponent(t?.id||''));
 function make(tag,cls='',str=''){const e=document.createElement(tag);e.className=cls;if(str)e.textContent=str;return e}
-function cover(t){const u=t?.album?.images?.find(x=>x.width>=200)?.url||t?.album?.images?.[0]?.url;if(u&&/^https:\/\//.test(u)){const a=make('a');a.href=urlOf(t);a.target='_blank';a.rel='noopener';const img=make('img','cover');img.src=u;img.alt='Albumcover '+t.name;img.loading='lazy';img.onerror=()=>a.replaceChildren(make('div','cover-empty','♫'));a.append(img);return a}return make('div','cover-empty','♫')}
+function cover(t){const u=t?.album?.images?.find(x=>x.width>=200)?.url||t?.album?.images?.[0]?.url;if(u&&/^https:\/\//.test(u)){const frame=make('div');const img=make('img','cover');img.src=u;img.alt='Albumcover '+t.name;img.loading='lazy';img.onerror=()=>frame.replaceChildren(make('div','cover-empty','♫'));frame.append(img);return frame}return make('div','cover-empty','♫')}
 function format(ms=0){const s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function parsePlaylist(v){v=v.trim();const m=v.match(/^(?:https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?playlist\/|spotify:playlist:)?([A-Za-z0-9]{22})(?:[?/#].*)?$/);if(!m)throw Error('Bitte einen gültigen Spotify-Playlist-Link einfügen.');return m[1]}
 async function allPages(path,maxPages=100){let items=[],next=path;for(let i=0;next&&i<maxPages;i++){const r=await api(next);items.push(...(r?.items||[]));next=r?.next}return items}
